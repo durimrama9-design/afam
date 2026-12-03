@@ -1,6 +1,6 @@
 // Step 2 of a submission: checks the answers and the uploaded files, saves the application,
 // and emails AFAM (if RESEND_API_KEY and NOTIFY_EMAIL are set).
-const { send, readJson, sb, BUCKET, UUID } = require('./_lib');
+const { send, readJson, sb, UUID } = require('./_lib');
 
 const str = (v, max = 300) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 function clean(d) {
@@ -30,8 +30,8 @@ module.exports = async (req, res) => {
     if (d.owners.length === 1) d.owners[0].pct = 100;
 
     // Match the files that were really uploaded for this application.
-    const listed = await sb(`/storage/v1/object/list/${BUCKET}`, { method: 'POST', body: JSON.stringify({ prefix: appId + '/', limit: 50 }) });
-    const files = Object.fromEntries((listed || []).map((o) => [o.name.replace(/\.[a-z]+$/, ''), { stored: `${appId}/${o.name}`, type: o.metadata && o.metadata.mimetype, size: o.metadata && o.metadata.size }]));
+    const listed = await sb('/rest/v1/rpc/app_files', { method: 'POST', body: JSON.stringify({ p_app: appId }) });
+    const files = Object.fromEntries((listed || []).map((o) => [o.name.replace(/\.[a-z]+$/, ''), { stored: `${appId}/${o.name}`, type: o.mimetype, size: o.size }]));
     const meta = (k, sent) => files[k] ? { ...files[k], name: str(sent && sent.name, 120) || files[k].stored.split('/')[1] } : null;
     const raw = body.data || {};
     d.owners.forEach((o, i) => { o.file = meta(`owners_${i}`, raw.owners && raw.owners[i] && raw.owners[i].file); });
@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
       if (!d.dir.file || !d.dir.fn || !d.dir.ln || !d.dir.pid || !d.dir.addr) return send(res, 400, { ok: false, error: 'director' });
     }
 
-    const [row] = await sb('/rest/v1/applications', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ id: appId, data: d, status: 'new' }) });
+    const [row] = await sb('/rest/v1/rpc/submit_application', { method: 'POST', body: JSON.stringify({ p_id: appId, p_data: d }) });
     await notify(d, row).catch((e) => console.error('email failed', e));
     send(res, 200, { ok: true, id: row.id, createdAt: row.created_at });
   } catch (e) {
