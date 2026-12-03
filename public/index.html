@@ -192,9 +192,9 @@ acT:'Çfarë do të bëjë biznesi?',acL:'Kërko dhe zgjidh aktivitetet sipas ko
 primary:'Kryesor',mkPrim:'Bëje kryesor',rm:'Hiq',none:'Nuk u gjet asgjë. Provo një fjalë tjetër.',sel:'të zgjedhura',showing:'Duke shfaqur',
 acI:'ARBK përdor klasifikimin NACE Rev.2 me kode 4-shifrore. Aktiviteti kryesor përcakton kategorinë e biznesit. AFAM i verifikon kodet para aplikimit.',
 rvT:'Kontrollo të dhënat',rvL:'Nëse diçka nuk është në rregull, kliko “Ndrysho”.',edit:'Ndrysho',
-consent:'Pajtohem që AFAM t\'i përpunojë këto të dhëna dhe dokumente vetëm për regjistrimin e biznesit tim.',send:'Dërgo dhe gjenero dokumentet',sending:'Duke dërguar…',
-doneT:'Faleminderit! Të dhënat u dërguan.',doneL:'AFAM i ka marrë të dhënat dhe dokumentet tuaja dhe do t\'ju kontaktojë së shpejti.',
-offT:'Dokumentet u gjeneruan',offL:'Kjo faqe nuk mund t\'i dërgojë të dhënat direkt te AFAM nga ky shfletues. Shkarko paketën dhe dërgoje te AFAM me email ose WhatsApp.',pkg:'Shkarko paketën për AFAM',
+consent:'Pajtohem që AFAM t\'i përpunojë këto të dhëna dhe dokumente vetëm për regjistrimin e biznesit tim.',send:'Dërgo kërkesën',sending:'Duke dërguar…',
+doneT:'Kërkesa u dërgua',doneL:'Faleminderit! AFAM e ka marrë kërkesën tuaj për regjistrimin e biznesit. Ne i përgatisim dokumentet dhe ju kontaktojmë së shpejti.',
+offT:'Kërkesa nuk u dërgua',offL:'Kjo faqe nuk mund t\'i dërgojë të dhënat direkt te AFAM nga ky shfletues. Shkarko paketën dhe dërgoje te AFAM me email ose WhatsApp.',pkg:'Shkarko paketën për AFAM',
 docsT:'Dokumentet',dl:'Shkarko',dlAll:'Shkarko të gjitha (.zip)',newApp:'Regjistro biznes tjetër',dlFail:'Shkarkimi nuk u lejua. Provo përsëri.',
 dAkt:'Akti i themelimit',dMar:'Marrëveshja e inkorporimit',dAut:'Autorizimi',dFle:'Fletëpëlqimi i drejtorit',dSta:'Statuti i shoqërisë',
 req:'Kjo fushë kërkohet.',badPh:'Shkruaj një numër të vlefshëm të Kosovës (8 shifra pas +383).',badEm:'Shkruaj një email të vlefshëm.',badCap:'Shkruaj një shumë më të madhe se 0.',badFile:'Ngarko dokumentin e identifikimit.',big:'Skedari është më i madh se 10 MB.',minAct:'Zgjidh të paktën një aktivitet.',badCons:'Duhet të pajtohesh për të vazhduar.',
@@ -224,9 +224,9 @@ acT:'What will the business do?',acL:'Search and choose activities by the NACE c
 primary:'Main',mkPrim:'Make main',rm:'Remove',none:'Nothing found. Try another word.',sel:'selected',showing:'Showing',
 acI:'ARBK uses the NACE Rev.2 classification with 4-digit codes. The main activity sets the business category. AFAM checks the codes before applying.',
 rvT:'Check your details',rvL:'If anything is wrong, click “Edit”.',edit:'Edit',
-consent:'I agree that AFAM processes this data and these documents only to register my business.',send:'Send and generate documents',sending:'Sending…',
-doneT:'Thank you! Your details were sent.',doneL:'AFAM has received your details and documents and will contact you shortly.',
-offT:'Documents generated',offL:'This page cannot send the data straight to AFAM from this browser. Download the package and send it to AFAM by email or WhatsApp.',pkg:'Download package for AFAM',
+consent:'I agree that AFAM processes this data and these documents only to register my business.',send:'Send request',sending:'Sending…',
+doneT:'Request sent',doneL:'Thank you! AFAM has received your business registration request. We will prepare the documents and contact you shortly.',
+offT:'The request was not sent',offL:'This page cannot send the data straight to AFAM from this browser. Download the package and send it to AFAM by email or WhatsApp.',pkg:'Download package for AFAM',
 docsT:'Documents',dl:'Download',dlAll:'Download all (.zip)',newApp:'Register another business',dlFail:'The download was not allowed. Try again.',
 dAkt:'Founding act',dMar:'Incorporation agreement',dAut:'Authorization',dFle:'Director\'s consent form',dSta:'Company statute',
 req:'This field is required.',badPh:'Enter a valid Kosovo number (8 digits after +383).',badEm:'Enter a valid email.',badCap:'Enter an amount above 0.',badFile:'Upload the ID document.',big:'The file is larger than 10 MB.',minAct:'Choose at least one activity.',badCons:'You need to agree to continue.',
@@ -438,7 +438,7 @@ async function post(u,body){const r=await fetch(u,{method:'POST',headers:{'Conte
 let failCount=0;const confirmOffline=()=>++failCount>=2;
 function renderDone(){const r=result;$('#sheet').innerHTML=`<div class="fade"><div class="ok-ic">✓</div><h2>${esc(r.online?t('doneT'):t('offT'))}</h2><p class="lead">${esc(r.online?t('doneL'):t('offL'))}</p>
  ${r.online?'':`<div class="btns" style="border:0;margin:0 0 10px;padding:0"><button class="btn pri" type="button" id="pkg">${esc(t('pkg'))}</button></div>`}
- <h3 style="margin:26px 0 0">${esc(t('docsT'))}</h3>${docList()}<div class="btns"><button class="btn ghost" type="button" id="again">${esc(t('newApp'))}</button></div></div>`}
+ <div class="btns"><button class="btn ghost" type="button" id="again">${esc(t('newApp'))}</button></div></div>`}
 async function dlPkg(btn){const blob=new Blob([JSON.stringify({afam:1,d:result.d},null,1)],{type:'application/json'});save1(`AFAM_aplikimi_${slug(result.d.name)}.json`,blob,btn)}
 
 /* ---------- admin ---------- */
