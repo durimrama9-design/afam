@@ -2,8 +2,8 @@
 
 Formulari hap pas hapi për klientët që duan të regjistrojnë biznes në Kosovë (ARBK), me panelin e AFAM ku vijnë aplikimet dhe gjenerohen dokumentet (Akti i themelimit / Marrëveshja e inkorporimit, Statuti, Autorizimi, Fletëpëlqimi).
 
-- Formulari: `https://ADRESA-JOTE/`
-- Paneli i AFAM: `https://ADRESA-JOTE/#admin`
+- Formulari: `https://afam-regjistrimi.vercel.app/`
+- Paneli i AFAM: `https://afam-regjistrimi.vercel.app/#admin`
 - Teknologjia: faqe statike + 3 funksione në Vercel (`/api`), të dhënat dhe letërnjoftimet në Supabase (private).
 
 ## Vendosja online (rreth 15 minuta)
