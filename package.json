@@ -3,5 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "description": "AFAM – formulari për regjistrim biznesi në Kosovë (Vercel + Supabase)",
+  "scripts": { "start": "node server.js" },
   "engines": { "node": ">=18" }
 }

@@ -45,3 +45,10 @@ Dokumentet plotësohen nga shabllonet e AFAM në `public/tpl/*.json`. Nëse e nd
 
 ## Instalimi në desktop
 Hape faqen në Chrome ose Edge dhe kliko **Instalo në desktop** (ose ikonën e instalimit te shiriti i adresës). Paneli hapet si aplikacion me `/#admin`.
+
+## Në serverin tuaj (pa Vercel)
+Kërkon Node.js 18+ (pa `npm install`, nuk ka varësi):
+```
+SUPABASE_URL=... SUPABASE_ANON_KEY=... NOTIFY_EMAIL=... SITE_URL=https://regjistrimi.afam-ks.com PORT=3000 node server.js
+```
+Vendoseni pas nginx/Apache me HTTPS (proxy te `127.0.0.1:3000`) dhe mbajeni gjallë me systemd ose pm2.
