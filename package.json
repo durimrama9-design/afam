@@ -1,0 +1,7 @@
+{
+  "name": "afam-regjistrimi",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AFAM – formulari për regjistrim biznesi në Kosovë (Vercel + Supabase)",
+  "engines": { "node": ">=18" }
+}

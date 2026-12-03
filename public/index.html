@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFAM · Regjistrimi i biznesit</title>
+<meta name="theme-color" content="#10263a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="description" content="Regjistro biznesin tënd në Kosovë me AFAM.">
+<style>
+@font-face{font-family:Manrope;font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/manrope-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/manrope-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* VOICE: calm, trustworthy, professional advisory firm (AFAM). Clear steps, no clutter.
+   IDEA: a filing folder at a registry counter: one sheet at a time, tabs down the side.
+   PICTURE: the form itself, under AFAM's midnight band with the striped mark.
+   COLOUR and TYPE: AFAM's own: midnight #10263a, warm white #f4f3ef, ink #0b1117, blue #2f6f9f; Manrope.
+   LAYOUT: dark brand band; step rail left + one sheet right; stacks to top progress on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3ef,#0b1117);--paper:light-dark(#fff,#121b24);--ink:light-dark(#0b1117,#eef1f3);
+--muted:light-dark(#596774,#a7b1b9);--line:light-dark(#0b111724,#ffffff22);--soft:light-dark(#ebeae5,#17222d);
+--mid:#10263a;--mid2:#0b1c2a;--blue:light-dark(#2f6f9f,#5d96bd);--blueS:light-dark(#e3eef6,#16314a);
+--ok:light-dark(#1f7a4d,#4fc28a);--err:light-dark(#b42318,#ff7a6e);--r:1.25rem}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+.top{background:linear-gradient(160deg,var(--mid) 0%,var(--mid2) 100%);color:#fff;padding:18px max(5vw,16px) 92px}
+.bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand svg{height:34px;width:auto}
+.brand small{font-size:10px;line-height:1.15;letter-spacing:.04em;opacity:.85;font-weight:600}
+.sp{flex:1}
+.lang{display:flex;border:1px solid #ffffff40;border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:#fff;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px;min-height:40px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--mid)}
+.pill{border:1px solid #ffffff40;background:none;color:#fff;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
+.pill:hover{background:#ffffff14}
+.hero{max-width:1120px;margin:34px auto 0}
+.hero h1{font-weight:300;font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:balance;letter-spacing:-.02em}
+.hero p{margin:0;color:#a9c8dc;max-width:620px}
+.wrap{max-width:1120px;margin:-60px auto 60px;padding:0 max(5vw,16px);display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.wrap:has(.rail.hide){grid-template-columns:minmax(0,1fr)}
+.rail{background:var(--paper);border-radius:var(--r);padding:14px;box-shadow:0 24px 70px #0b11171a;position:sticky;top:16px}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li button{width:100%;display:flex;gap:12px;align-items:center;background:none;border:0;padding:10px;border-radius:12px;cursor:pointer;text-align:left;min-height:44px;color:var(--muted)}
+.rail li button:disabled{cursor:default;opacity:.55}
+.rail .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:13px;font-weight:700}
+.rail li.cur button{background:var(--blueS);color:var(--ink);font-weight:600}
+.rail li.cur .n{background:var(--blue);border-color:var(--blue);color:#fff}
+.rail li.done .n{background:var(--mid);border-color:var(--mid);color:#fff}
+.sheet{background:var(--paper);border-radius:var(--r);padding:clamp(22px,4vw,44px);box-shadow:0 24px 70px #0b11171a;min-height:420px}
+.kick{color:var(--blue);font-weight:700;font-size:13px;margin:0 0 6px}
+.sheet h2{font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:500;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 26px;max-width:62ch}
+.f{margin:0 0 18px}
+.f label,.lbl{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;margin:0 0 6px}
+.f .opt{font-weight:400;color:var(--muted)}
+.in{width:100%;min-height:48px;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;font-size:16px;outline:none;transition:border-color .2s}
+.in:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blueS)}
+.in.bad{border-color:var(--err)}
+.err{color:var(--err);font-size:13px;margin:6px 0 0;min-height:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.affix{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.affix:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blueS)}
+.affix .in{border:0;box-shadow:none!important;border-radius:0}
+.affix span{display:flex;align-items:center;padding:0 14px;background:var(--soft);font-weight:700;color:var(--muted);white-space:nowrap}
+.big{font-size:22px!important;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--mid);border-color:var(--mid);color:#fff}
+.i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);background:none;font:700 12px/1 Georgia,serif;font-style:italic;cursor:pointer;display:inline-grid;place-items:center;padding:0}
+.i[aria-expanded=true]{background:var(--blue);color:#fff}
+.note{display:none;background:var(--blueS);border-radius:12px;padding:12px 14px;font-size:14px;margin:8px 0 4px;color:var(--ink)}
+.note.on{display:block}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.btn{border:0;border-radius:999px;padding:12px 24px;min-height:48px;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center;font-size:15px}
+.btn.pri{background:var(--mid);color:#fff}:root[data-theme=dark] .btn.pri{background:#5d96bd;color:#0b1117}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{background:#5d96bd;color:#0b1117}}
+.btn.sec{background:var(--soft);color:var(--ink)}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.seg button:focus-visible,.rail button:focus-visible,.i:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 4px;margin:0 0 14px;background:var(--paper)}
+.card h3{margin:0 0 14px;font-size:16px;display:flex;gap:10px;align-items:center}
+.card h3 .tag{background:var(--soft);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted)}
+.stepper{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:999px;width:max-content}
+.stepper button{width:48px;height:48px;border:0;background:none;font-size:22px;cursor:pointer;border-radius:999px}
+.stepper output{min-width:44px;text-align:center;font-size:22px;font-weight:700}
+.meter{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.meter.ok i{background:var(--ok)}.meter.over i{background:var(--err)}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;margin:0 0 18px}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;min-height:56px;background:var(--soft)}
+.drop:hover{border-color:var(--blue)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop .fn{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drop.has{border-style:solid;border-color:var(--ok)}.drop.has .fn{color:var(--ok);font-weight:600}
+.drop.bad{border-color:var(--err)}
+.choice{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;cursor:pointer;min-height:56px}
+.choice:has(input:checked){border-color:var(--blue);background:var(--blueS)}
+.choice input{width:20px;height:20px;accent-color:var(--blue)}
+.choice small{display:block;color:var(--muted)}
+.srch{position:sticky;top:0;background:var(--paper);padding:4px 0 10px;z-index:2}
+.list{max-height:380px;overflow:auto;border:1.5px solid var(--line);border-radius:14px}
+.it{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.it:last-child{border:0}
+.it:hover{background:var(--soft)}
+.it input{margin-top:4px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+.code{font-weight:700;font-variant-numeric:tabular-nums;color:var(--blue);flex:none;width:52px}
+.it .d{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{display:flex;gap:6px;align-items:center;background:var(--blueS);border-radius:999px;padding:6px 6px 6px 12px;font-size:14px}
+.chip.pr{background:var(--mid);color:#fff}
+.chip button{border:0;background:#ffffff30;border-radius:999px;width:28px;height:28px;cursor:pointer;color:inherit}
+.chip .st{width:auto;padding:0 8px;font-size:12px}
+.sum{display:grid;gap:14px}
+.sum section{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.sum h4{margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.sum h4 button{background:none;border:0;color:var(--blue);cursor:pointer;font-weight:600;min-height:32px}
+.sum dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px}
+.sum dt{color:var(--muted)}.sum dd{margin:0;overflow-wrap:anywhere}
+.docs{display:grid;gap:10px;margin:18px 0}
+.doc{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;flex-wrap:wrap}
+.doc .ic{width:40px;height:48px;border-radius:6px;background:var(--mid);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.doc b{display:block}.doc span{font-size:13px;color:var(--muted)}
+.doc .sp{flex:1}
+.ok-ic{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:32px;margin:0 0 16px}
+.msg{border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0;background:var(--soft)}
+.msg.warn{background:light-dark(#fff4e5,#3a2a12)}
+.admin table{width:100%;border-collapse:collapse;font-size:14px}
+.admin th,.admin td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.admin th{color:var(--muted);font-weight:600}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--soft)}
+.badge.new{background:var(--blueS);color:var(--blue)}.badge.done{background:light-dark(#e3f4ea,#163325);color:var(--ok)}
+.foot{max-width:1120px;margin:0 auto 40px;padding:0 max(5vw,16px);color:var(--muted);font-size:13px}
+.hide{display:none!important}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{position:static;padding:10px}.rail ol{display:flex;overflow-x:auto;gap:4px}.rail li button{width:auto;white-space:nowrap}.rail li:not(.cur) .t{display:none}}
+@media(max-width:600px){.top{padding-bottom:80px}.brand small{display:none}.sum dl{grid-template-columns:minmax(0,1fr)}.sum dt{margin-top:6px}.btns .btn{flex:1;justify-content:center}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.fade{animation:fd .35s cubic-bezier(.22,1,.36,1)}@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <div class="bar">
+  <a class="brand" href="#" id="home" aria-label="AFAM"><svg viewBox="0 0 238 92" role="img" aria-hidden="true"><path fill="currentColor" shape-rendering="crispEdges" d="M33 0h24v1h-24zM63 0h56v2h-56zM120 0h25v3h-25zM149 0h24v2h-24zM213 0h25v2h-25zM32 1h25v1h-25zM32 2h26v1h-26zM63 2h55v1h-55zM31 3h27v1h-27zM119 3h27v3h-27zM31 4h28v2h-28zM149 4h26v1h-26zM211 4h27v1h-27zM63 5h54v3h-54zM149 5h27v1h-27zM210 5h28v2h-28zM30 6h29v1h-29zM118 6h28v1h-28zM149 6h28v2h-28zM30 7h30v2h-30zM118 7h29v1h-29zM209 7h29v1h-29zM63 8h53v2h-53zM117 8h30v2h-30zM29 9h31v1h-31zM29 10h32v2h-32zM117 10h31v1h-31zM116 11h32v3h-32zM149 11h31v2h-31zM207 11h31v1h-31zM28 12h33v1h-33zM206 12h32v1h-32zM28 13h34v2h-34zM63 13h52v1h-52zM149 13h32v1h-32zM205 13h33v2h-33zM63 14h51v2h-51zM115 14h66v1h-66zM27 15h35v1h-35zM115 15h34v2h-34zM27 16h87v1h-87zM26 17h37v3h-37zM114 17h35v1h-35zM114 18h70v1h-70zM203 18h35v1h-35zM114 19h71v1h-71zM202 19h36v2h-36zM25 20h87v2h-87zM113 20h72v1h-72zM113 21h36v1h-36zM25 22h86v1h-86zM112 22h37v2h-37zM24 23h87v1h-87zM24 24h39v2h-39zM112 24h75v1h-75zM199 24h39v1h-39zM111 25h77v1h-77zM198 25h40v3h-40zM23 26h40v1h-40zM111 26h78v2h-78zM23 27h65v2h-65zM110 28h39v2h-39zM22 29h66v2h-66zM110 30h40v1h-40zM21 31h42v2h-42zM109 31h83v1h-83zM195 31h43v1h-43zM109 32h84v1h-84zM194 32h44v2h-44zM21 33h24v1h-24zM46 33h17v1h-17zM109 33h23v1h-23zM133 33h60v1h-60zM20 34h24v3h-24zM46 34h42v3h-42zM108 34h24v2h-24zM134 34h104v1h-104zM134 35h16v2h-16zM107 36h24v3h-24zM19 37h24v3h-24zM47 37h41v1h-41zM135 37h15v1h-15zM47 38h16v2h-16zM135 38h103v3h-103zM106 39h24v3h-24zM18 40h24v3h-24zM48 40h15v1h-15zM48 41h57v1h-57zM136 41h102v1h-102zM48 42h56v1h-56zM105 42h24v3h-24zM136 42h14v2h-14zM17 43h24v2h-24zM49 43h55v2h-55zM137 44h13v1h-13zM16 45h25v1h-25zM49 45h14v2h-14zM104 45h24v3h-24zM137 45h101v2h-101zM16 46h24v2h-24zM50 47h13v1h-13zM138 47h36v2h-36zM175 47h38v2h-38zM214 47h24v2h-24zM15 48h25v1h-25zM50 48h52v2h-52zM103 48h24v2h-24zM15 49h24v2h-24zM138 49h12v2h-12zM51 50h76v1h-76zM14 51h25v1h-25zM51 51h50v1h-50zM102 51h24v2h-24zM139 51h11v1h-11zM14 52h24v2h-24zM51 52h12v1h-12zM139 52h35v2h-35zM178 52h33v1h-33zM214 52h24v3h-24zM52 53h11v2h-11zM101 53h25v1h-25zM178 53h32v1h-32zM13 54h25v1h-25zM101 54h24v2h-24zM140 54h34v1h-34zM179 54h30v1h-30zM13 55h24v1h-24zM52 55h48v1h-48zM140 55h10v2h-10zM12 56h25v1h-25zM53 56h72v1h-72zM12 57h24v2h-24zM53 57h71v2h-71zM141 57h9v1h-9zM141 58h33v2h-33zM182 58h25v2h-25zM214 58h24v4h-24zM11 59h25v1h-25zM53 59h10v1h-10zM99 59h25v1h-25zM11 60h24v2h-24zM54 60h9v2h-9zM99 60h24v2h-24zM142 60h32v2h-32zM183 60h23v2h-23zM10 62h25v1h-25zM54 62h34v1h-34zM98 62h25v1h-25zM142 62h8v2h-8zM10 63h24v2h-24zM55 63h33v3h-33zM98 63h24v1h-24zM97 64h25v2h-25zM143 64h7v1h-7zM9 65h25v1h-25zM143 65h31v2h-31zM186 65h17v2h-17zM214 65h24v4h-24zM9 66h24v2h-24zM56 66h7v3h-7zM97 66h24v1h-24zM96 67h25v2h-25zM144 67h30v2h-30zM193 67h9v1h-9zM8 68h25v1h-25zM8 69h24v1h-24zM56 69h32v1h-32zM96 69h24v1h-24zM144 69h6v1h-6zM7 70h25v2h-25zM57 70h31v3h-31zM95 70h25v2h-25zM145 70h5v1h-5zM145 71h6v1h-6zM7 72h24v1h-24zM95 72h24v1h-24zM145 72h29v2h-29zM214 72h24v4h-24zM6 73h25v2h-25zM58 73h5v3h-5zM94 73h25v2h-25zM146 74h28v2h-28zM6 75h24v1h-24zM93 75h25v2h-25zM5 76h25v2h-25zM59 76h29v4h-29zM146 76h5v1h-5zM93 77h24v1h-24zM147 77h4v2h-4zM5 78h24v1h-24zM92 78h25v2h-25zM4 79h25v2h-25zM147 79h27v1h-27zM214 79h24v3h-24zM60 80h3v2h-3zM92 80h24v1h-24zM148 80h26v3h-26zM4 81h24v1h-24zM91 81h25v2h-25zM3 82h25v2h-25zM60 82h28v1h-28zM215 82h23v1h-23zM61 83h27v3h-27zM91 83h24v1h-24zM148 83h3v1h-3zM2 84h25v3h-25zM90 84h25v2h-25zM149 84h2v2h-2zM62 86h1v3h-1zM64 86h23v1h-23zM90 86h24v1h-24zM149 86h25v1h-25zM214 86h24v2h-24zM1 87h25v3h-25zM89 87h25v2h-25zM150 87h24v2h-24zM215 88h23v1h-23zM62 89h51v1h-51zM150 89h1v1h-1zM0 90h25v2h-25zM63 90h50v1h-50zM88 91h25v1h-25z"/></svg><small>ADVISORY<br>FINANCE<br>ACCOUNTING<br>MANAGEMENT</small></a>
+  <div class="sp"></div>
+  <button class="pill hide" id="installBtn" type="button"></button>
+  <button class="pill hide" id="adminBtn" type="button"></button>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="sq">SQ</button><button type="button" data-l="en">EN</button></div>
+ </div>
+ <div class="hero"><h1 id="heroT">Regjistro biznesin tënd në Kosovë</h1><p id="heroP"></p></div>
+</header>
+<main class="wrap" id="app">
+ <nav class="rail" id="rail" aria-label="Steps"><ol id="railList"></ol></nav>
+ <section class="sheet" id="sheet" aria-live="polite"><p>Duke u ngarkuar…</p></section>
+</main>
+<p class="foot" id="foot"></p>
+<input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<script src="/jszip.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const MUN=['Deçan','Dragash','Drenas','Ferizaj','Fushë Kosovë','Gjakovë','Gjilan','Graçanicë','Hani i Elezit','Istog','Junik','Kaçanik','Kamenicë','Klinë','Kllokot','Leposaviq','Lipjan','Malishevë','Mamushë','Mitrovicë e Jugut','Mitrovicë e Veriut','Novobërdë','Obiliq','Partesh','Pejë','Podujevë','Prishtinë','Prizren','Rahovec','Ranillug','Shtërpcë','Shtime','Skënderaj','Suharekë','Viti','Vushtrri','Zubin Potok','Zveçan'];
+const SUF=['SH.P.K.','L.L.C.'];
+const L={
+sq:{heroT:'Regjistro biznesin tënd në Kosovë',heroP:'Plotëso hap pas hapi të dhënat për regjistrim në ARBK. AFAM i përgatit dokumentet dhe e kryen procedurën për ty.',
+steps:['Fillimi','Emri i biznesit','Kapitali','Kontakti','Adresa e biznesit','Pronarët','Drejtori menaxhues','Aktivitetet','Përmbledhja'],
+step:'Hapi',of:'nga',next:'Vazhdo',back:'Kthehu',start:'Fillo regjistrimin',
+startT:'Para se të fillosh',startL:'Formulari zgjat rreth 5 minuta. Të dhënat ruhen në këtë shfletues derisa ta dërgosh.',
+need:['Emrin e dëshiruar të biznesit','Kapitalin fillestar (në Euro)','Numrin e telefonit dhe email-in','Adresën e biznesit siç është në Kadastër (AKK)','Pasaportën ose letërnjoftimin e secilit pronar (foto ose PDF)','Aktivitetet që do t\'i ushtrojë biznesi'],
+nameT:'Si do të quhet biznesi?',nameL:'Shkruaj emrin pa formën juridike, pastaj zgjidh prapashtesën.',nameF:'Emri i biznesit',sufF:'Forma juridike',other:'Tjetër',otherF:'Shkruaj formën juridike',
+nameI:'Emri duhet të jetë unik në Kosovë. ARBK nuk lejon kontroll automatik nga faqe të tjera, prandaj butoni më poshtë e kopjon emrin dhe e hap kërkimin zyrtar të ARBK. AFAM e verifikon gjithsesi para aplikimit.',
+check:'Kontrollo emrin në ARBK',copied:'Emri u kopjua. Ngjite në kërkimin e ARBK.',full:'Emri i plotë',
+capT:'Sa është kapitali fillestar?',capL:'Shkruaj vetëm shifrën. Shuma është në Euro.',capF:'Kapitali',capI:'Kapitali themeltar është shuma që pronarët e kontribuojnë në shoqëri. Kur ka më shumë pronarë, ai ndahet sipas përqindjes së secilit.',
+conT:'Si t\'ju kontaktojmë?',conL:'Telefoni dhe email-i shënohen edhe në regjistrin e biznesit.',phF:'Numri i telefonit (Kosovë)',emF:'Adresa e email-it',phI:'Shkruaj numrin pa prefiksin, p.sh. 44 123 456 ose 049 123 456.',
+adT:'Ku do të jetë selia e biznesit?',adL:'Adresa zyrtare ku regjistrohet biznesi.',stF:'Rruga',noF:'Numri',ciF:'Komuna',zipF:'Kodi postar',pick:'Zgjidh…',
+adI:'Adresa e biznesit duhet të përputhet saktësisht me të dhënat e Agjencisë Kadastrale të Kosovës (AKK), sepse sistemi i ARBK e kontrollon adresën sipas Kadastrës. Shkruaj emrin e rrugës dhe numrin ashtu siç janë në certifikatën e pronës ose në kontratën e qirasë.',
+owT:'Kush janë pronarët?',owL:'Zgjidh numrin e pronarëve. Me një pronar, kapitali i takon 100%.',cnt:'Numri i pronarëve',own:'Pronari',fnF:'Emri',lnF:'Mbiemri',pidF:'Nr. personal ose nr. i pasaportës',pctF:'Përqindja',resF:'Adresa e banimit',optional:'(opsionale)',
+upF:'Pasaporta ose letërnjoftimi',upH:'Kliko për të ngarkuar foto ose PDF',upI:'Ngarko të dy anët e letërnjoftimit në një PDF, ose faqen me foto të pasaportës. Maksimumi 10 MB.',
+total:'Gjithsej',split:'Ndaj në mënyrë të barabartë',pctErr:'Përqindjet duhet të bëjnë gjithsej 100%.',pidI:'Për shtetasit e Kosovës shkruaj numrin personal (10 shifra). Për të huajt, numrin e pasaportës.',
+drT:'Kush do të jetë drejtori menaxhues?',drL:'Drejtori e përfaqëson biznesin. Mund të jetë njëri nga pronarët ose person tjetër.',drO:'Pronar',drX:'Person tjetër',drXs:'Duhet pasaporta ose letërnjoftimi dhe adresa e banimit',noUp:'Nuk nevojitet ngarkim tjetër',
+drI:'Drejtori nënshkruan fletëpëlqimin për emërim. Nëse është pronar, të dhënat e tij merren nga hapi i mëparshëm.',
+acT:'Çfarë do të bëjë biznesi?',acL:'Kërko dhe zgjidh aktivitetet sipas kodeve NACE që përdor ARBK. I pari i zgjedhur është aktiviteti kryesor.',srch:'Kërko me fjalë ose kod, p.sh. kafe, ndërtim, 6201',
+primary:'Kryesor',mkPrim:'Bëje kryesor',rm:'Hiq',none:'Nuk u gjet asgjë. Provo një fjalë tjetër.',sel:'të zgjedhura',showing:'Duke shfaqur',
+acI:'ARBK përdor klasifikimin NACE Rev.2 me kode 4-shifrore. Aktiviteti kryesor përcakton kategorinë e biznesit. AFAM i verifikon kodet para aplikimit.',
+rvT:'Kontrollo të dhënat',rvL:'Nëse diçka nuk është në rregull, kliko “Ndrysho”.',edit:'Ndrysho',
+consent:'Pajtohem që AFAM t\'i përpunojë këto të dhëna dhe dokumente vetëm për regjistrimin e biznesit tim.',send:'Dërgo dhe gjenero dokumentet',sending:'Duke dërguar…',
+doneT:'Faleminderit! Të dhënat u dërguan.',doneL:'AFAM i ka marrë të dhënat dhe dokumentet tuaja dhe do t\'ju kontaktojë së shpejti.',
+offT:'Dokumentet u gjeneruan',offL:'Kjo faqe nuk mund t\'i dërgojë të dhënat direkt te AFAM nga ky shfletues. Shkarko paketën dhe dërgoje te AFAM me email ose WhatsApp.',pkg:'Shkarko paketën për AFAM',
+docsT:'Dokumentet',dl:'Shkarko',dlAll:'Shkarko të gjitha (.zip)',newApp:'Regjistro biznes tjetër',dlFail:'Shkarkimi nuk u lejua. Provo përsëri.',
+dAkt:'Akti i themelimit',dMar:'Marrëveshja e inkorporimit',dAut:'Autorizimi',dFle:'Fletëpëlqimi i drejtorit',dSta:'Statuti i shoqërisë',
+req:'Kjo fushë kërkohet.',badPh:'Shkruaj një numër të vlefshëm të Kosovës (8 shifra pas +383).',badEm:'Shkruaj një email të vlefshëm.',badCap:'Shkruaj një shumë më të madhe se 0.',badFile:'Ngarko dokumentin e identifikimit.',big:'Skedari është më i madh se 10 MB.',minAct:'Zgjidh të paktën një aktivitet.',badCons:'Duhet të pajtohesh për të vazhduar.',
+admin:'Paneli i AFAM',form:'Formulari',inst:'Instalo në desktop',open:'Hap aplikacionin',
+adT:'Aplikimet',adLd:'Aplikimet që vijnë nga klientët. Hap njërin për të parë të dhënat dhe për të shkarkuar dokumentet.',adNone:'Ende nuk ka aplikime.',
+date:'Data',biz:'Biznesi',owners:'Pronarët',status:'Statusi',st:{new:'I ri',work:'Në proces',done:'Përfunduar'},view:'Hap',import:'Importo paketë (.json)',
+setT:'Të dhënat për autorizim',setL:'Personi që autorizohet të aplikojë në ARBK. Shfaqen në Autorizim.',saName:'Emri dhe mbiemri i të autorizuarit',saPid:'Nr. personal',saAddr:'Adresa',save:'Ruaj',saved:'U ruajt.',
+files:'Dokumentet e identifikimit',noDb:'Nuk u lidh me serverin.',login:'Hyr në panel',pw:'Fjalëkalimi',pwNew:'Krijo fjalëkalimin e panelit (të paktën 8 shenja)',pwBad:'Fjalëkalimi nuk është i saktë.',logout:'Dil',srvErr:'Dërgimi dështoi. Provo përsëri pas pak, ose shkarko paketën dhe dërgoje te AFAM.',bk:'Kthehu te lista',signin:'Për ta dërguar online, hape këtë link i kyçur në llogarinë që të ka ftuar AFAM.'},
+en:{heroT:'Register your business in Kosovo',heroP:'Fill in the details for ARBK registration step by step. AFAM prepares the documents and handles the procedure for you.',
+steps:['Start','Business name','Capital','Contact','Business address','Owners','Managing director','Activities','Summary'],
+step:'Step',of:'of',next:'Continue',back:'Back',start:'Start registration',
+startT:'Before you start',startL:'The form takes about 5 minutes. Your answers are kept in this browser until you send them.',
+need:['The business name you want','Starting capital (in Euro)','Phone number and email','The business address as recorded by the Cadastre (AKK)','Passport or ID card of each owner (photo or PDF)','The activities the business will carry out'],
+nameT:'What will the business be called?',nameL:'Type the name without the legal form, then choose the suffix.',nameF:'Business name',sufF:'Legal form',other:'Other',otherF:'Type the legal form',
+nameI:'The name must be unique in Kosovo. ARBK does not allow automatic checks from other sites, so the button below copies the name and opens the official ARBK search. AFAM verifies it again before applying.',
+check:'Check the name at ARBK',copied:'Name copied. Paste it into the ARBK search.',full:'Full name',
+capT:'What is the starting capital?',capL:'Type the number only. The amount is in Euro.',capF:'Capital',capI:'Share capital is the amount the owners contribute to the company. With several owners it is split by each owner\'s percentage.',
+conT:'How can we reach you?',conL:'The phone and email are also recorded in the business register.',phF:'Phone number (Kosovo)',emF:'Email address',phI:'Type the number without the prefix, e.g. 44 123 456 or 049 123 456.',
+adT:'Where will the business be based?',adL:'The official address where the business is registered.',stF:'Street',noF:'Number',ciF:'Municipality',zipF:'Postal code',pick:'Choose…',
+adI:'The business address must match the Kosovo Cadastral Agency (AKK) records exactly, because the ARBK system checks the address against the Cadastre. Write the street name and number as they appear on the property certificate or lease contract.',
+owT:'Who are the owners?',owL:'Choose the number of owners. With one owner, the capital is 100% theirs.',cnt:'Number of owners',own:'Owner',fnF:'First name',lnF:'Last name',pidF:'Personal no. or passport no.',pctF:'Share',resF:'Home address',optional:'(optional)',
+upF:'Passport or ID card',upH:'Click to upload a photo or PDF',upI:'Upload both sides of the ID card in one PDF, or the photo page of the passport. Maximum 10 MB.',
+total:'Total',split:'Split equally',pctErr:'Shares must add up to 100%.',pidI:'For Kosovo citizens, enter the personal number (10 digits). For foreigners, the passport number.',
+drT:'Who will be the managing director?',drL:'The director represents the business. It can be one of the owners or another person.',drO:'Owner',drX:'Another person',drXs:'Needs passport or ID card and home address',noUp:'No further upload needed',
+drI:'The director signs the consent to be appointed. If they are an owner, their details are taken from the previous step.',
+acT:'What will the business do?',acL:'Search and choose activities by the NACE codes ARBK uses. The first one you choose is the main activity.',srch:'Search by word or code, e.g. coffee, construction, 6201',
+primary:'Main',mkPrim:'Make main',rm:'Remove',none:'Nothing found. Try another word.',sel:'selected',showing:'Showing',
+acI:'ARBK uses the NACE Rev.2 classification with 4-digit codes. The main activity sets the business category. AFAM checks the codes before applying.',
+rvT:'Check your details',rvL:'If anything is wrong, click “Edit”.',edit:'Edit',
+consent:'I agree that AFAM processes this data and these documents only to register my business.',send:'Send and generate documents',sending:'Sending…',
+doneT:'Thank you! Your details were sent.',doneL:'AFAM has received your details and documents and will contact you shortly.',
+offT:'Documents generated',offL:'This page cannot send the data straight to AFAM from this browser. Download the package and send it to AFAM by email or WhatsApp.',pkg:'Download package for AFAM',
+docsT:'Documents',dl:'Download',dlAll:'Download all (.zip)',newApp:'Register another business',dlFail:'The download was not allowed. Try again.',
+dAkt:'Founding act',dMar:'Incorporation agreement',dAut:'Authorization',dFle:'Director\'s consent form',dSta:'Company statute',
+req:'This field is required.',badPh:'Enter a valid Kosovo number (8 digits after +383).',badEm:'Enter a valid email.',badCap:'Enter an amount above 0.',badFile:'Upload the ID document.',big:'The file is larger than 10 MB.',minAct:'Choose at least one activity.',badCons:'You need to agree to continue.',
+admin:'AFAM panel',form:'Form',inst:'Install on desktop',open:'Open the app',
+adT:'Applications',adLd:'Applications sent by clients. Open one to see the details and download the documents.',adNone:'No applications yet.',
+date:'Date',biz:'Business',owners:'Owners',status:'Status',st:{new:'New',work:'In progress',done:'Done'},view:'Open',import:'Import package (.json)',
+setT:'Authorization details',setL:'The person authorized to apply at ARBK. Shown in the Authorization.',saName:'Authorized person\'s full name',saPid:'Personal no.',saAddr:'Address',save:'Save',saved:'Saved.',
+files:'ID documents',noDb:'Could not reach the server.',login:'Sign in to the panel',pw:'Password',pwNew:'Create the panel password (at least 8 characters)',pwBad:'Wrong password.',logout:'Sign out',srvErr:'Sending failed. Try again shortly, or download the package and send it to AFAM.',bk:'Back to the list',signin:'To send online, open this link signed in to the account AFAM invited.'}};
+let lang=(()=>{try{return localStorage.getItem('afam.lang')||'sq'}catch(e){return 'sq'}})();
+const t=k=>L[lang][k];
+const blank=()=>({step:0,name:'',suffix:'SH.P.K.',sufO:'',cap:'',phone:'',email:'',street:'',num:'',city:'',zip:'',owners:[{fn:'',ln:'',pid:'',pct:100,addr:'',file:null}],dir:{mode:'owner',idx:0,fn:'',ln:'',pid:'',addr:'',file:null},acts:[],consent:false});
+let S=blank();try{const d=JSON.parse(localStorage.getItem('afam.draft')||'null');if(d&&d.owners)S={...S,...d,consent:false}}catch(e){}
+const FILES={};let NACE=[],NMAP={},q='',errs={},view='form',adminSel=null,result=null;
+let isOwner=false,settings={};
+const save=()=>{try{const c=JSON.parse(JSON.stringify(S));localStorage.setItem('afam.draft',JSON.stringify(c))}catch(e){}};
+const STEPS=['start','name','cap','contact','addr','owners','dir','acts','review'];
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');const last=ks.pop();ks.reduce((a,k)=>a[k],o)[last]=v};
+const info=(id,txt)=>`<button type="button" class="i" aria-expanded="false" aria-controls="n_${id}" title="Info">i</button>`;
+const note=(id,txt)=>`<div class="note" id="n_${id}">${esc(txt)}</div>`;
+const field=(k,lab,o={})=>`<div class="f"><label for="f_${k}">${esc(lab)}${o.opt?` <span class="opt">${esc(t('optional'))}</span>`:''}${o.i?info(k):''}</label>${o.i?note(k,o.i):''}${o.pre||o.suf?`<div class="affix">${o.pre?`<span>${o.pre}</span>`:''}<input class="in ${o.cls||''} ${errs[k]?'bad':''}" id="f_${k}" data-k="${k}" value="${esc(getP(S,k))}" ${o.attr||''}>${o.suf?`<span>${o.suf}</span>`:''}</div>`:`<input class="in ${errs[k]?'bad':''}" id="f_${k}" data-k="${k}" value="${esc(getP(S,k))}" ${o.attr||''}>`}<p class="err">${errs[k]?esc(errs[k]):''}</p></div>`;
+const upload=(k,o)=>{const f=getP(S,k+'.file');return `<div class="f"><span class="lbl">${esc(t('upF'))} ${info('u'+k.replace(/\W/g,''))}</span>${note('u'+k.replace(/\W/g,''),t('upI'))}<label class="drop ${f?'has':''} ${errs[k+'.file']?'bad':''}"><input type="file" accept="image/*,.pdf" data-file="${k}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><span class="fn">${f?'✓ '+esc(f.name):esc(t('upH'))}</span></label><p class="err">${errs[k+'.file']?esc(errs[k+'.file']):''}</p></div>`};
+const fullName=()=>`${S.name.trim()} ${S.suffix==='other'?S.sufO.trim():S.suffix}`.trim();
+const fmtPhone=v=>{let d=String(v).replace(/\D/g,'');if(d.startsWith('383'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d};
+const phoneOK=v=>/^\d{8}$/.test(fmtPhone(v));
+const phoneFmt=v=>{const d=fmtPhone(v);return d.length===8?`+383 ${d.slice(0,2)} ${d.slice(2,5)} ${d.slice(5)}`:v};
+const eur=n=>Number(n||0).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const addrStr=s=>`${s.street.trim()} ${s.num.trim()}, ${s.zip.trim()?s.zip.trim()+' ':''}${s.city}, Republika e Kosovës`;
+const person=o=>`${o.fn.trim()} ${o.ln.trim()}`;
+const dirP=s=>s.dir.mode==='owner'?{...s.owners[s.dir.idx]||s.owners[0]}:s.dir;
+const totPct=()=>S.owners.reduce((a,o)=>a+(+o.pct||0),0);
+
+function validate(st){const e={};const r=k=>{if(!String(getP(S,k)??'').trim())e[k]=t('req')};
+ if(st==='name'){r('name');if(S.suffix==='other')r('sufO')}
+ if(st==='cap'){if(!(+S.cap>0))e.cap=t('badCap')}
+ if(st==='contact'){if(!phoneOK(S.phone))e.phone=t('badPh');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email.trim()))e.email=t('badEm')}
+ if(st==='addr'){r('street');r('num');r('city')}
+ if(st==='owners'){S.owners.forEach((o,i)=>{['fn','ln','pid'].forEach(k=>r(`owners.${i}.${k}`));if(!o.file)e[`owners.${i}.file`]=t('badFile');if(S.owners.length>1&&!(+o.pct>0))e[`owners.${i}.pct`]=t('req')});if(S.owners.length>1&&Math.abs(totPct()-100)>0.001)e.pct=t('pctErr')}
+ if(st==='dir'&&S.dir.mode==='other'){['fn','ln','pid','addr'].forEach(k=>r('dir.'+k));if(!S.dir.file)e['dir.file']=t('badFile')}
+ if(st==='acts'&&!S.acts.length)e.acts=t('minAct');
+ if(st==='review'&&!S.consent)e.consent=t('badCons');
+ return e}
+const firstBad=()=>{for(let i=1;i<STEPS.length-1;i++)if(Object.keys(validate(STEPS[i])).length)return i;return STEPS.length-1};
+
+function rail(){const fb=firstBad();$('#railList').innerHTML=STEPS.map((s,i)=>`<li class="${i===S.step?'cur':i<S.step?'done':''}"><button type="button" data-go="${i}" ${i>fb||i>maxReached?'disabled':''}><span class="n">${i<S.step?'✓':i+1}</span><span class="t">${esc(t('steps')[i])}</span></button></li>`).join('');$('#rail').classList.toggle('hide',view!=='form'||!!result)}
+let maxReached=0;
+function head(){const st=STEPS[S.step];return S.step?`<p class="kick">${esc(t('step'))} ${S.step} ${esc(t('of'))} ${STEPS.length-1}</p>`:''}
+function btns(nextLbl){return `<div class="btns">${S.step>0?`<button class="btn ghost" type="button" data-nav="-1">← ${esc(t('back'))}</button>`:''}<div class="sp"></div><button class="btn pri" type="button" data-nav="1" id="nextBtn">${esc(nextLbl||t('next'))} →</button></div>`}
+
+const V={
+start:()=>`<h2>${esc(t('startT'))}</h2><p class="lead">${esc(t('startL'))}</p><ul style="padding-left:20px;margin:0">${t('need').map(x=>`<li style="margin:6px 0">${esc(x)}</li>`).join('')}</ul>`+btns(t('start')),
+name:()=>`${head()}<h2>${esc(t('nameT'))}</h2><p class="lead">${esc(t('nameL'))}</p>${field('name',t('nameF'),{i:t('nameI'),cls:'big',attr:'autocomplete="organization" maxlength="120"'})}
+<div class="f"><span class="lbl">${esc(t('sufF'))}</span><div class="seg" role="group">${SUF.map(s=>`<button type="button" data-suf="${s}" aria-pressed="${S.suffix===s}">${s==='other'?esc(t('other')):s}</button>`).join('')}</div></div>
+${S.suffix==='other'?field('sufO',t('otherF'),{attr:'maxlength="40"'}):''}
+<div class="msg"><b>${esc(t('full'))}:</b> <span id="fullN">${esc(fullName())}</span></div>
+<button class="btn sec" type="button" id="arbk">${esc(t('check'))} ↗</button><p class="err" id="cpy" style="color:var(--ok)"></p>`+btns(),
+cap:()=>`${head()}<h2>${esc(t('capT'))}</h2><p class="lead">${esc(t('capL'))}</p>${field('cap',t('capF'),{i:t('capI'),suf:'Euro',cls:'big',attr:'inputmode="decimal" type="number" min="0" step="any" placeholder="100"'})}`+btns(),
+contact:()=>`${head()}<h2>${esc(t('conT'))}</h2><p class="lead">${esc(t('conL'))}</p>${field('phone',t('phF'),{i:t('phI'),pre:'+383',attr:'inputmode="tel" autocomplete="tel-national" placeholder="44 123 456"'})}${field('email',t('emF'),{attr:'type="email" autocomplete="email" placeholder="emri@shembull.com"'})}`+btns(),
+addr:()=>`${head()}<h2>${esc(t('adT'))} </h2><p class="lead">${esc(t('adL'))} ${info('akk')}</p>${note('akk',t('adI'))}<div class="row">${field('street',t('stF'),{attr:'autocomplete="address-line1"'})}${field('num',t('noF'),{attr:'maxlength="20"'})}</div><div class="row"><div class="f"><label for="f_city">${esc(t('ciF'))}</label><select class="in ${errs.city?'bad':''}" id="f_city" data-k="city"><option value="">${esc(t('pick'))}</option>${MUN.map(m=>`<option ${S.city===m?'selected':''}>${m}</option>`).join('')}</select><p class="err">${errs.city?esc(errs.city):''}</p></div>${field('zip',t('zipF'),{opt:1,attr:'inputmode="numeric" maxlength="5" placeholder="10000"'})}</div>`+btns(),
+owners:()=>{const n=S.owners.length,tp=totPct();return `${head()}<h2>${esc(t('owT'))}</h2><p class="lead">${esc(t('owL'))}</p><div class="f"><span class="lbl">${esc(t('cnt'))}</span><div class="stepper"><button type="button" data-cnt="-1" aria-label="-">−</button><output>${n}</output><button type="button" data-cnt="1" aria-label="+">+</button></div></div>
+${n>1?`<div class="tot"><span>${esc(t('total'))}: <span id="tp">${+tp.toFixed(2)}</span>%</span><button class="btn sec" type="button" id="split" style="min-height:40px;padding:8px 16px">${esc(t('split'))}</button></div><div class="meter ${Math.abs(tp-100)<.001?'ok':tp>100?'over':''}" id="mt"><i style="width:${Math.min(tp,100)}%"></i></div><p class="err" id="pctE">${errs.pct?esc(errs.pct):''}</p>`:''}
+${S.owners.map((o,i)=>`<div class="card"><h3>${esc(t('own'))} ${i+1}${n===1?'<span class="tag">100%</span>':''}</h3><div class="row">${field(`owners.${i}.fn`,t('fnF'),{attr:'autocomplete="off"'})}${field(`owners.${i}.ln`,t('lnF'),{attr:'autocomplete="off"'})}</div><div class="row">${field(`owners.${i}.pid`,t('pidF'),{i:i===0?t('pidI'):'',attr:'maxlength="20"'})}${n>1?field(`owners.${i}.pct`,t('pctF'),{suf:'%',attr:'type="number" inputmode="decimal" min="0" max="100" step="any"'}):''}</div>${upload(`owners.${i}`)}${field(`owners.${i}.addr`,t('resF'),{opt:1})}</div>`).join('')}`+btns()},
+dir:()=>`${head()}<h2>${esc(t('drT'))}</h2><p class="lead">${esc(t('drL'))} ${info('dr')}</p>${note('dr',t('drI'))}
+${S.owners.map((o,i)=>`<label class="choice"><input type="radio" name="dr" value="o${i}" ${S.dir.mode==='owner'&&S.dir.idx===i?'checked':''}><span><b>${esc(person(o)||t('own')+' '+(i+1))}</b><small>${esc(t('drO'))} · ${esc(t('noUp'))}</small></span></label>`).join('')}
+<label class="choice"><input type="radio" name="dr" value="x" ${S.dir.mode==='other'?'checked':''}><span><b>${esc(t('drX'))}</b><small>${esc(t('drXs'))}</small></span></label>
+${S.dir.mode==='other'?`<div class="card fade"><div class="row">${field('dir.fn',t('fnF'))}${field('dir.ln',t('lnF'))}</div>${field('dir.pid',t('pidF'),{attr:'maxlength="20"'})}${upload('dir')}${field('dir.addr',t('resF'))}</div>`:''}`+btns(),
+acts:()=>`${head()}<h2>${esc(t('acT'))}</h2><p class="lead">${esc(t('acL'))} ${info('ac')}</p>${note('ac',t('acI'))}<div class="chips" id="chips"></div><p class="err" id="actE">${errs.acts?esc(errs.acts):''}</p><div class="srch"><input class="in" id="q" type="search" placeholder="${esc(t('srch'))}" value="${esc(q)}" autocomplete="off"></div><div class="list" id="list"></div><p class="d" id="cntL" style="font-size:13px;color:var(--muted)"></p>`+btns(),
+review:()=>`${head()}<h2>${esc(t('rvT'))}</h2><p class="lead">${esc(t('rvL'))}</p>${summary(S,true)}<label class="choice" style="margin-top:18px"><input type="checkbox" id="cons" ${S.consent?'checked':''}><span>${esc(t('consent'))}</span></label><p class="err">${errs.consent?esc(errs.consent):''}</p><p class="err" id="sendE"></p>`+btns(t('send'))};
+
+function summary(s,editable,fileLinks){const e=i=>editable?`<button type="button" data-go="${i}">${esc(t('edit'))}</button>`:'';const d=dirP(s);const fl=f=>f?(fileLinks&&f.stored?(URLS[f.stored]&&/^https:\/\//.test(URLS[f.stored])?`<a href="${esc(URLS[f.stored])}" target="_blank" rel="noopener">${esc(f.name)}</a>`:esc(f.name)+' …'):fileLinks&&f.data?`<a href="${esc(f.data)}" target="_blank" rel="noopener">${esc(f.name)}</a>`:esc(f.name)):'—';
+ const nm=`${s.name} ${s.suffix==='other'?s.sufO:s.suffix}`;
+ return `<div class="sum"><section><h4>${esc(t('steps')[1])} ${e(1)}</h4><dl><dt>${esc(t('full'))}</dt><dd>${esc(nm)}</dd><dt>${esc(t('capF'))}</dt><dd>${esc(eur(s.cap))}</dd><dt>${esc(t('phF'))}</dt><dd>${esc(phoneFmt(s.phone))}</dd><dt>Email</dt><dd>${esc(s.email)}</dd><dt>${esc(t('steps')[4])}</dt><dd>${esc(addrStr(s))}</dd></dl></section>
+ <section><h4>${esc(t('steps')[5])} ${e(5)}</h4>${s.owners.map((o,i)=>`<dl style="margin-bottom:10px"><dt>${esc(t('own'))} ${i+1}</dt><dd><b>${esc(person(o))}</b> · ${esc(s.owners.length>1?(+o.pct)+'%':'100%')}</dd><dt>${esc(t('pidF'))}</dt><dd>${esc(o.pid)}</dd><dt>${esc(t('upF'))}</dt><dd>${fl(o.file)}</dd>${o.addr?`<dt>${esc(t('resF'))}</dt><dd>${esc(o.addr)}</dd>`:''}</dl>`).join('')}</section>
+ <section><h4>${esc(t('steps')[6])} ${e(6)}</h4><dl><dt>${esc(t('fnF'))}</dt><dd><b>${esc(person(d))}</b>${s.dir.mode==='owner'?' ('+esc(t('drO'))+')':''}</dd><dt>${esc(t('pidF'))}</dt><dd>${esc(d.pid)}</dd>${s.dir.mode==='other'?`<dt>${esc(t('upF'))}</dt><dd>${fl(s.dir.file)}</dd><dt>${esc(t('resF'))}</dt><dd>${esc(s.dir.addr)}</dd>`:''}</dl></section>
+ <section><h4>${esc(t('steps')[7])} ${e(7)}</h4><dl>${s.acts.map((c,i)=>`<dt>${esc(c)}${i===0?' · '+esc(t('primary')):''}</dt><dd>${esc(actName(c))}</dd>`).join('')}</dl></section></div>`}
+const actName=c=>{const r=NMAP[c];return r?(lang==='en'?r[2]:r[1]):''};
+
+function render(){document.documentElement.lang=lang;$('#heroT').textContent=view==='admin'?t('admin'):t('heroT');$('#heroP').textContent=view==='admin'?'':t('heroP');
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ $('#adminBtn').textContent=view==='admin'?t('form'):t('admin');$('#adminBtn').classList.toggle('hide',!isOwner);
+ $('#foot').textContent='© AFAM · afam-ks.com';
+ if(view==='admin'){$('#rail').classList.add('hide');renderAdmin();return}
+ if(result){$('#rail').classList.add('hide');renderDone();return}
+ maxReached=Math.max(maxReached,S.step);rail();const st=STEPS[S.step];$('#sheet').innerHTML=`<div class="fade">${V[st]()}</div>`;
+ if(st==='acts')renderActs()}
+
+function renderActs(){const ch=$('#chips');if(!ch)return;
+ ch.innerHTML=S.acts.map((c,i)=>`<span class="chip ${i===0?'pr':''}"><b>${esc(c)}</b> ${esc(actName(c).slice(0,48))}${actName(c).length>48?'…':''}${i===0?`<span class="st" style="font-size:12px;opacity:.8">★ ${esc(t('primary'))}</span>`:`<button type="button" class="st" data-prim="${esc(c)}" title="${esc(t('mkPrim'))}">★</button>`}<button type="button" data-rm="${esc(c)}" aria-label="${esc(t('rm'))}">×</button></span>`).join('');
+ const nq=norm(q).trim(),words=nq.split(/\s+/).filter(Boolean),cq=nq.replace(/[^\d]/g,'');
+ let rows=!nq?NACE:NACE.filter(r=>{const h=norm(r[0]+' '+r[0].replace('.','')+' '+r[1]+' '+r[2]);return words.every(w=>h.includes(w))||(cq.length>=2&&r[0].replace('.','').startsWith(cq))});
+ const tot=rows.length;rows=rows.slice(0,120);
+ $('#list').innerHTML=rows.length?rows.map(r=>{const c=r[0].replace('.','');return `<label class="it"><input type="checkbox" data-act="${c}" ${S.acts.includes(c)?'checked':''}><span class="code">${c}</span><span>${esc(lang==='en'?r[2]:r[1])}<br><span class="d">${esc(lang==='en'?r[1]:r[2])}</span></span></label>`}).join(''):`<p style="padding:14px;margin:0">${esc(t('none'))}</p>`;
+ $('#cntL').textContent=`${S.acts.length} ${t('sel')} · ${t('showing')} ${rows.length}/${tot}`}
+
+function go(i){errs={};S.step=Math.max(0,Math.min(STEPS.length-1,i));save();render();window.scrollTo({top:0,behavior:'smooth'})}
+function next(){const st=STEPS[S.step];errs=validate(st);if(Object.keys(errs).length){render();const b=$('.bad, .err:not(:empty)');b&&b.scrollIntoView({block:'center',behavior:'smooth'});return}
+ if(st==='review')return submit();go(S.step+1)}
+
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.dataset.k){setP(S,el.dataset.k,el.value);if(errs[el.dataset.k]){delete errs[el.dataset.k];el.classList.remove('bad');const p=el.closest('.f')?.querySelector('.err');if(p)p.textContent=''}
+  if(el.dataset.k==='name'||el.dataset.k==='sufO'){const f=$('#fullN');if(f)f.textContent=fullName()}
+  if(/\.pct$/.test(el.dataset.k))updPct();
+  save()}
+ if(el.id==='q'){q=el.value;renderActs()}});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.file){const f=el.files[0];if(!f)return;const k=el.dataset.file;if(f.size>10*1024*1024){errs[k+'.file']=t('big');render();return}FILES[k]=f;setP(S,k+'.file',{name:f.name,size:f.size,type:f.type});delete errs[k+'.file'];save();const d=el.closest('.drop');d.classList.add('has');d.classList.remove('bad');d.querySelector('.fn').textContent='✓ '+f.name;const p=d.parentElement.querySelector('.err');if(p)p.textContent=''}
+ if(el.name==='dr'){if(el.value==='x')S.dir.mode='other';else{S.dir.mode='owner';S.dir.idx=+el.value.slice(1)}save();render()}
+ if(el.dataset.act){const c=el.dataset.act;S.acts=el.checked?[...S.acts,c]:S.acts.filter(x=>x!==c);delete errs.acts;save();renderActs();$('#actE')&&($('#actE').textContent='')}
+ if(el.id==='cons'){S.consent=el.checked;delete errs.consent;save()}
+ if(el.id==='f_city'){S.city=el.value;save()}
+ if(el.id==='imp')importPkg(el.files[0]);
+ if(el.dataset.status)setStatus(el.dataset.status,el.value)});
+function updPct(){const tp=totPct(),m=$('#mt');if(!m)return;$('#tp').textContent=+tp.toFixed(2);m.className='meter '+(Math.abs(tp-100)<.001?'ok':tp>100?'over':'');m.firstChild.style.width=Math.min(tp,100)+'%';if(Math.abs(tp-100)<.001){delete errs.pct;$('#pctE').textContent=''}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;
+ if(b.classList.contains('i')){const n=document.getElementById(b.getAttribute('aria-controls'));const on=!n.classList.contains('on');n.classList.toggle('on',on);b.setAttribute('aria-expanded',on);return}
+ if(b.dataset.nav){b.dataset.nav==='1'?next():go(S.step-1);return}
+ if(b.dataset.go!==undefined&&b.closest('#rail,.sum')&&view==='form'&&!result){go(+b.dataset.go);return}
+ if(b.dataset.l){lang=b.dataset.l;try{localStorage.setItem('afam.lang',lang)}catch(x){}render();return}
+ if(b.dataset.suf){S.suffix=b.dataset.suf;save();render();return}
+ if(b.dataset.cnt){const n=Math.max(1,Math.min(20,S.owners.length+ +b.dataset.cnt));while(S.owners.length<n)S.owners.push({fn:'',ln:'',pid:'',pct:0,addr:'',file:null});S.owners.length=n;if(n===1)S.owners[0].pct=100;else if(+b.dataset.cnt>0||Math.abs(totPct()-100)>.001)splitEq();if(S.dir.idx>=n)S.dir.idx=0;errs={};save();render();return}
+ if(b.id==='split'){splitEq();save();render();return}
+ if(b.dataset.prim){S.acts=[b.dataset.prim,...S.acts.filter(x=>x!==b.dataset.prim)];save();renderActs();return}
+ if(b.dataset.rm){S.acts=S.acts.filter(x=>x!==b.dataset.rm);save();renderActs();return}
+ if(b.id==='arbk'){const nm=fullName();try{await navigator.clipboard.writeText(S.name.trim()||nm);$('#cpy').textContent=t('copied')}catch(x){}const a=document.createElement('a');a.href='https://arbk.rks-gov.net/';a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
+ if(b.id==='adminBtn'){location.hash=view==='admin'?'':'admin';return}
+ if(b.id==='lo'){keepSess(null);authed=false;APPS=[];renderAdmin();return}
+ if(b.id==='installBtn'){if(deferredInstall){deferredInstall.prompt();deferredInstall=null;$('#installBtn').classList.add('hide')}return}
+ if(b.id==='home'){e.preventDefault();return}
+ if(b.dataset.doc){e.preventDefault();dlDoc(b.dataset.doc,b);return}
+ if(b.id==='dlAll'){dlAll(b);return}
+ if(b.id==='pkg'){dlPkg(b);return}
+ if(b.id==='again'){S=blank();Object.keys(FILES).forEach(k=>delete FILES[k]);result=null;maxReached=0;save();render();return}
+ if(b.dataset.open){adminSel=b.dataset.open;renderAdmin();window.scrollTo({top:0});const sl=APPS.find(a=>a.key===adminSel);if(sl&&sl.id)signFiles(sl);return}
+ if(b.id==='bk'){adminSel=null;renderAdmin();return}
+});
+function splitEq(){const n=S.owners.length,base=Math.floor(10000/n)/100;S.owners.forEach((o,i)=>o.pct=i===n-1?+(100-base*(n-1)).toFixed(2):base)}
+
+/* ---------- documents: fill AFAM's Word templates ---------- */
+const WNS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const TPL={};
+async function tpl(name){if(!TPL[name])TPL[name]=fetch(`tpl/${name}.json`).then(r=>{if(!r.ok)throw new Error('tpl');return r.json()});return TPL[name]}
+const isRed=c=>{const v=(c?.getAttributeNS(WNS,'val')||'').toLowerCase();if(!/^[0-9a-f]{6}$/.test(v))return false;const r=parseInt(v.slice(0,2),16),g=parseInt(v.slice(2,4),16),b=parseInt(v.slice(4),16);return r>150&&g<90&&b<90};
+const kids=(el,n)=>[...el.childNodes].filter(x=>x.namespaceURI===WNS&&x.localName===n);
+const runRed=r=>{const pr=kids(r,'rPr')[0];return !!(pr&&kids(pr,'color').some(isRed))};
+function setText(doc,r,text){for(const c of [...r.childNodes])if(c.namespaceURI===WNS&&['t','tab','br','cr'].includes(c.localName))r.removeChild(c);
+ String(text).split('\t').forEach((part,i)=>{if(i)r.appendChild(doc.createElementNS(WNS,'w:tab'));if(part){const tt=doc.createElementNS(WNS,'w:t');tt.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');tt.textContent=part;r.appendChild(tt)}})}
+const runsOf=p=>[...p.getElementsByTagNameNS(WNS,'r')];
+function opG(doc,p,vals){let k=-1,inG=false;for(const r of runsOf(p)){if(runRed(r)){if(!inG){k++;inG=true;if(vals[k]!==undefined){setText(doc,r,vals[k]);continue}}else if(vals[k]!==undefined){setText(doc,r,'');continue}}else inG=false}}
+function opP(doc,p,text){const rs=runsOf(p);if(!rs.length)return;const keep=rs.find(r=>!runRed(r)&&r.textContent.trim())||rs.find(r=>r.textContent.trim())||rs[0];setText(doc,keep,text);for(const r of rs)if(r!==keep)r.parentNode.removeChild(r)}
+function opSub(p,pairs){for(const tt of p.getElementsByTagNameNS(WNS,'t'))for(const [a,b] of pairs)tt.textContent=tt.textContent.split(a).join(b)}
+async function fillDoc(name,plan){const parts=await tpl(name);const doc=new DOMParser().parseFromString(parts['word/document.xml'],'application/xml');
+ const ps=[...doc.getElementsByTagNameNS(WNS,'p')];
+ for(const [i,a] of Object.entries(plan)){const p=ps[+i];if(!p||!a)continue;
+  if(a.sub)opSub(p,a.sub);
+  if(a.g)opG(doc,p,a.g);
+  if(a.p!==undefined)opP(doc,p,a.p);
+  if(a.rep){for(const tx of a.rep){const c=p.cloneNode(true);opP(doc,c,tx);p.parentNode.insertBefore(c,p)}p.parentNode.removeChild(p)}
+  else if(a.del)p.parentNode.removeChild(p)}
+ for(const c of [...doc.getElementsByTagNameNS(WNS,'color')])if(isRed(c))c.parentNode.removeChild(c);
+ for(const h of [...doc.getElementsByTagNameNS(WNS,'highlight')])h.parentNode.removeChild(h);
+ const z=new JSZip();for(const [path,txt] of Object.entries(parts))z.file(path,path==='word/document.xml'?new XMLSerializer().serializeToString(doc):txt);
+ return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',compression:'DEFLATE'})}
+const today=()=>{const d=new Date();return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'biznesi';
+const eurEN=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const andJoin=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' dhe '+a[a.length-1];
+function buildDocs(s){const nm=s.name.trim();const city=s.city;const ad=addrStr(s);const d=dirP(s);const dn=person(d);const n=s.owners.length,one=n===1;const dt=today();
+ const place=o=>o.addr&&o.addr.trim()?o.addr.trim():city;const names=s.owners.map(person);
+ const fn=k=>`${k}_${slug(nm)}.docx`;const out=[];
+ const intro=one?`Nё bazё tё nenit 33 paragrafi 1.4 tё Ligjit Nr.06/L-016 për Shoqëritë Tregtare dhe nevojës sё ushtrimit të Biznesit, Qytetari, tani Themeluesi “${names[0]}” nga ${city} mё dt. ${dt} nxjerr :`
+  :`Nё bazё tё nenit 33 paragrafi 1.4 tё Ligjit Nr.06/L-016 për Shoqëritë Tregtare dhe nevojës sё ushtrimit të Biznesit, Qytetarët, tani Themeluesit “${andJoin(names)}” ${n===2?'që të dy':'të gjithë'} nga ${city} mё dt. ${dt} lidhin :`;
+ const base={2:{p:intro},8:{g:[`“${nm}” `,` “${city}” `]},22:{g:[` “${nm}”`]},23:{g:[`${nm}”`,' ']},31:{g:[`“${ad}”.`]},32:{g:[`“${dn}”.`]},
+  73:{p:`9.1. Drejtori i Shoqërisë emërohet: “${dn}” nga ${place(d)}, i cili do të ushtroi funksionet e tij nën kontrollin e Kuvendit të aksionarëve.`},
+  89:{p:`${one?'Themelues':'Themelues'} të “${nm}” nё ${city} ${one?'është':'janë'}:`},
+  91:{rep:s.owners.map((o,i)=>`${i+1}. ${person(o)}, ${place(o)}${i<n-2?',':i===n-2?' dhe':'.'}`)},92:{del:1},105:{p:`Mё dt. ${dt}`},106:one?{sub:[['Themeluesit','Themeluesi']]}:null,
+  107:{rep:names.map(x=>`${x} _____________________`)},109:{del:1},114:{del:1}};
+ out.push(one?{k:'akt',title:t('dAkt'),file:fn('Akti_i_themelimit'),tpl:'akti',plan:base}:{k:'mar',title:t('dMar'),file:fn('Marreveshja_e_inkorporimit'),tpl:'marreveshja',plan:base});
+ out.push({k:'sta',title:t('dSta'),file:fn('Statuti'),tpl:'statuti',plan:{5:{g:[dt+' ']},9:{g:[nm]},10:{del:1},11:{g:[city]},12:{del:1},41:{g:[`“${nm}”`]},42:{g:[`“${nm}” sh.p.k.`]},55:{g:[nm,ad,'.']},
+  57:{p:`4.2. Person i autorizuar i kësaj shoqërie tregtare është ${dn}, i cili është person i ligjshëm për pranimin e shërbimeve, njoftimeve, kërkesave si dhe akteve tjera që dërgohen nga autoritetet publike.`},
+  84:{del:1},86:{rep:s.acts.map(c=>`${c.slice(0,2)}.${c.slice(2)} \t${NMAP[c]?NMAP[c][1]:''}`)},87:{del:1},88:{del:1},98:{g:[`${eurEN(s.cap)}.`]},100:one?{sub:[['Themelues janë','Themelues është']]}:null,
+  102:{rep:s.owners.map((o,i)=>`  ${i+1}. ${person(o)} – ${place(o)}, pjesa në pronësi ${eurEN(s.cap*(one?100:+o.pct)/100)} (${one?100:+o.pct}%).`)},103:{del:1},
+  189:{g:[`“${dn} – ${place(d)}”`]},243:{g:[dt+' ']},244:{g:[' '+city]},245:one?{sub:[['Themeluesit','Themeluesi']]}:null,
+  247:{rep:names.map((x,i)=>`${i+1}. ${x}     ____________________`)},249:{del:1},253:{del:1}}});
+ s.owners.forEach((o,i)=>out.push({k:'aut'+i,title:t('dAut')+(one?'':` – ${person(o)}`),file:fn('Autorizimi'+(one?'':'_'+slug(person(o)))),tpl:'autorizimi',plan:{4:{g:[person(o),nm],sub:[['1234567899',o.pid.trim()]]},11:{g:[person(o)]},23:{g:[' '+dt]}}}));
+ out.push({k:'fle',title:t('dFle'),file:fn('Fletepelqimi'),tpl:'pelqimi',plan:{3:{g:[person(d)+' ',d.pid.trim(),`${nm} SH.P.K`]},4:{g:[`${nm} SH.P.K `]},11:{g:[person(d)]},18:{g:[dt]}}});
+ return out}
+const mk=r=>fillDoc(r.tpl,r.plan);
+async function save1(filename,blob){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+async function dlDoc(k,btn){const r=curDocs().find(d=>d.k===k);if(!r)return;btn.disabled=true;try{save1(r.file,await mk(r),btn)}finally{btn.disabled=false}}
+async function dlAll(btn){btn.disabled=true;try{const z=new JSZip();for(const r of curDocs())z.file(r.file,await mk(r));save1(`AFAM_${slug(curData().name)}.zip`,await z.generateAsync({type:'blob'}),btn)}finally{btn.disabled=false}}
+const curData=()=>view==='admin'&&adminSel?APPS.find(a=>a.key===adminSel)?.d:result.d;
+const curDocs=()=>buildDocs(curData());
+const docList=()=>`<div class="docs">${curDocs().map(r=>`<div class="doc"><span class="ic">DOCX</span><div><b>${esc(r.title)}</b><span>${esc(r.file)}</span></div><div class="sp"></div><button class="btn sec" type="button" data-doc="${r.k}">${esc(t('dl'))}</button></div>`).join('')}</div><div class="btns" style="margin-top:6px"><button class="btn pri" type="button" id="dlAll">${esc(t('dlAll'))}</button></div><p class="err" id="dlE"></p>`;
+
+/* ---------- submit ---------- */
+const readURL=f=>new Promise((r,j)=>{const x=new FileReader();x.onload=()=>r(x.result);x.onerror=j;x.readAsDataURL(f)});
+async function submit(){const btn=$('#nextBtn');btn.disabled=true;btn.textContent=t('sending');const d=JSON.parse(JSON.stringify(S));delete d.step;d.lang=lang;
+ if(d.dir.mode!=='other')d.dir.file=null;
+ const keys=[...S.owners.map((o,i)=>`owners.${i}`),...(S.dir.mode==='other'?['dir']:[])];
+ let online=false,id='';
+ try{const st=await post('api/start',{files:keys.map(k=>({key:k,type:FILES[k].type,size:FILES[k].size}))});
+  for(const u of st.uploads){const f=FILES[u.key];const fd=new FormData();fd.append('cacheControl','3600');fd.append('',f,f.name);
+   const r=await fetch(u.signedUrl,{method:'PUT',body:fd,headers:CFG?{apikey:CFG.anon}:{}});if(!r.ok)throw new Error('upload '+r.status);setP(d,u.key+'.file',{name:f.name,type:f.type,size:f.size})}
+  const j=await post('api/submit',{appId:st.appId,data:d,website:($('#hp')||{}).value||''});online=true;id=j.id;d.createdAt=j.createdAt}
+ catch(x){console.warn(x);d.createdAt=new Date().toISOString();if(!confirmOffline()){btn.disabled=false;btn.textContent=t('send')+' →';$('#sendE').textContent=t('srvErr');return}}
+ if(!online){for(const k of keys){const f=FILES[k];try{setP(d,k+'.file',{name:f.name,type:f.type,data:await readURL(f)})}catch(x){}}}
+ result={d,online,id};try{localStorage.removeItem('afam.draft')}catch(x){}render();window.scrollTo({top:0})}
+async function post(u,body){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw new Error(j.error||r.status);return j}
+let failCount=0;const confirmOffline=()=>++failCount>=2;
+function renderDone(){const r=result;$('#sheet').innerHTML=`<div class="fade"><div class="ok-ic">✓</div><h2>${esc(r.online?t('doneT'):t('offT'))}</h2><p class="lead">${esc(r.online?t('doneL'):t('offL'))}</p>
+ ${r.online?'':`<div class="btns" style="border:0;margin:0 0 10px;padding:0"><button class="btn pri" type="button" id="pkg">${esc(t('pkg'))}</button></div>`}
+ <h3 style="margin:26px 0 0">${esc(t('docsT'))}</h3>${docList()}<div class="btns"><button class="btn ghost" type="button" id="again">${esc(t('newApp'))}</button></div></div>`}
+async function dlPkg(btn){const blob=new Blob([JSON.stringify({afam:1,d:result.d},null,1)],{type:'application/json'});save1(`AFAM_aplikimi_${slug(result.d.name)}.json`,blob,btn)}
+
+/* ---------- admin ---------- */
+let APPS=[],adErr='',authed=false,needSetup=false,CFG=null,SESS=null,URLS={};
+try{SESS=JSON.parse(sessionStorage.getItem('afam.sess')||'null')}catch(e){}
+const keepSess=x=>{SESS=x;try{x?sessionStorage.setItem('afam.sess',JSON.stringify(x)):sessionStorage.removeItem('afam.sess')}catch(e){}};
+async function cfg(){if(!CFG){const r=await fetch('api/config');CFG=await r.json()}return CFG}
+async function auth(grant,body){const c=await cfg();const r=await fetch(`${c.url}/auth/v1/token?grant_type=${grant}`,{method:'POST',headers:{apikey:c.anon,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||r.status);keepSess({at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000-60000});return SESS}
+async function sb(path,opt={}){const c=await cfg();if(!SESS)throw Object.assign(new Error('auth'),{code:401});if(Date.now()>SESS.exp)await auth('refresh_token',{refresh_token:SESS.rt});
+ const r=await fetch(c.url+path,{...opt,headers:{apikey:c.anon,Authorization:'Bearer '+SESS.at,'Content-Type':'application/json',...(opt.headers||{})}});if(r.status===401){keepSess(null);throw Object.assign(new Error('auth'),{code:401})}const tx=await r.text();if(!r.ok)throw new Error(tx);return tx?JSON.parse(tx):null}
+async function loadAdmin(){adErr='';authed=false;
+ try{if(SESS){const rows=await sb('/rest/v1/applications?select=id,created_at,status,data&order=created_at.desc');authed=true;APPS=rows.map(r=>({key:r.id,id:r.id,d:{...r.data,createdAt:r.created_at,status:r.status}}))}}
+ catch(x){if(x.code!==401)adErr=t('noDb')}renderAdmin()}
+async function signFiles(sel){const fs=[...sel.d.owners.map(o=>o.file),sel.d.dir&&sel.d.dir.file].filter(f=>f&&f.stored&&!URLS[f.stored]);
+ await Promise.all(fs.map(async f=>{try{const j=await sb('/storage/v1/object/sign/ids/'+f.stored.split('/').map(encodeURIComponent).join('/'),{method:'POST',body:JSON.stringify({expiresIn:600})});URLS[f.stored]=CFG.url+'/storage/v1'+(j.signedURL||j.signedUrl)}catch(x){}}));renderAdmin()}
+function renderAdmin(){if(view!=='admin')return;
+ if(!authed){$('#sheet').innerHTML=`<div class="fade" style="max-width:420px"><h2>${esc(t('login'))}</h2>${adErr?`<div class="msg warn">${esc(adErr)}</div>`:''}<form id="lf"><div class="f"><label for="em">Email</label><input class="in" id="em" type="email" autocomplete="username" required></div><div class="f"><label for="pw">${esc(t('pw'))}</label><input class="in" id="pw" type="password" autocomplete="current-password" required></div><button class="btn pri" type="submit">${esc(t('login'))} →</button><p class="err" id="lfE"></p></form></div>`;$('#em').focus();return}
+ const sel=adminSel&&APPS.find(a=>a.key===adminSel);
+ if(sel){const d=sel.d;$('#sheet').innerHTML=`<div class="fade admin"><button class="btn ghost" type="button" id="bk">← ${esc(t('bk'))}</button><h2 style="margin-top:18px">${esc(d.name)} ${esc(d.suffix==='other'?d.sufO:d.suffix)}</h2><p class="lead">${esc(new Date(d.createdAt).toLocaleString(lang==='en'?'en-GB':'de-DE'))}</p>
+  ${sel.id?`<div class="f" style="max-width:260px"><label for="stS">${esc(t('status'))}</label><select class="in" id="stS" data-status="${esc(sel.key)}">${Object.entries(t('st')).map(([k,v])=>`<option value="${k}" ${d.status===k?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`:''}
+  <h3>${esc(t('docsT'))}</h3>${docList()}<h3 style="margin-top:24px">${esc(t('rvT'))}</h3>${summary(d,false,sel.id||true)}</div>`;return}
+ $('#sheet').innerHTML=`<div class="fade admin"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">${esc(t('adT'))}</h2><div class="sp" style="flex:1"></div><button class="btn ghost" type="button" id="lo">${esc(t('logout'))}</button></div><p class="lead">${esc(t('adLd'))}</p>${adErr?`<div class="msg warn">${esc(adErr)}</div>`:''}
+ ${APPS.length?`<table class="stack"><thead><tr><th>${esc(t('date'))}</th><th>${esc(t('biz'))}</th><th>${esc(t('owners'))}</th><th>${esc(t('status'))}</th><th></th></tr></thead><tbody>${APPS.map(a=>`<tr><td>${esc(new Date(a.d.createdAt).toLocaleDateString('de-DE'))}</td><td><b>${esc(a.d.name)} ${esc(a.d.suffix==='other'?a.d.sufO:a.d.suffix)}</b><br><span style="color:var(--muted)">${esc(phoneFmt(a.d.phone))}</span></td><td>${esc(a.d.owners.map(person).join(', '))}</td><td><span class="badge ${esc(a.d.status||'new')}">${esc(t('st')[a.d.status||'new']||'')}</span></td><td><button class="btn sec" type="button" data-open="${esc(a.key)}" style="min-height:40px;padding:8px 16px">${esc(t('view'))}</button></td></tr>`).join('')}</tbody></table>`:`<div class="msg">${esc(t('adNone'))}</div>`}
+ <label class="btn ghost" style="margin-top:16px;position:relative">${esc(t('import'))}<input type="file" id="imp" accept=".json,application/json" style="position:absolute;opacity:0;inset:0;cursor:pointer"></label></div>`}
+document.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();try{await auth('password',{email:$('#em').value.trim(),password:$('#pw').value});loadAdmin()}catch(x){$('#lfE').textContent=t('pwBad')}});
+async function setStatus(key,v){const a=APPS.find(x=>x.key===key);if(!a)return;a.d.status=v;try{await sb('/rest/v1/applications?id=eq.'+encodeURIComponent(a.id),{method:'PATCH',body:JSON.stringify({status:v})})}catch(x){console.warn(x)}}
+async function importPkg(f){if(!f)return;try{const j=JSON.parse(await f.text());if(!j.d||!j.d.owners)throw 0;const key='imp|'+Date.now();APPS.unshift({key,id:'',d:j.d});adminSel=key;renderAdmin()}catch(x){}}
+/* ---------- boot ---------- */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const ib=$('#installBtn');ib.textContent=t('inst');ib.classList.remove('hide')});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function route(){view=location.hash==='#admin'?'admin':'form';isOwner=view==='admin';adminSel=null;render();if(view==='admin')loadAdmin()}
+window.addEventListener('hashchange',route);cfg().catch(()=>{});
+fetch('nace.json').then(r=>r.json()).then(j=>{NACE=j;NMAP=Object.fromEntries(j.map(r=>[r[0].replace('.',''),r]));render()}).catch(()=>{});
+route();
+}
+
+</script>
+</body>
+</html>
